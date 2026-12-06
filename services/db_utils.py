@@ -140,8 +140,12 @@ def calc_stage_points():
       with sqlite3.connect(DB_PATH) as conn:
          cursor = conn.cursor() 
          
+         series_Info = get_active_series()
+         
+         seriesId = series_Info[0]
+         
          #get list of stages for current Series  - SELECT Name, RouteName, date(StartDate), date(EndDate), Country, Distance, Ascent, Id, RouteId 
-         stagesInfo = get_stages_info()
+         stagesInfo = get_stages_info(seriesId)
          
          for stage in stagesInfo:
   
@@ -740,8 +744,12 @@ def update_stage_results():
          #get Access Token
          accessToken = get_access_token(adminRider[0])
          
-         #get list of stages for current Series  - SELECT Name, RouteName, date(StartDate), date(EndDate), Country, Distance, Ascent, Id, RouteId 
-         stagesInfo = get_stages_info()
+         series_info = get_active_series()
+                 #get list of stages for current Series  - SELECT Name, RouteName, date(StartDate), date(EndDate), Country, Distance, Ascent, Id, RouteId 
+         
+         seriesId = series_info[0]
+         
+         stagesInfo = get_stages_info(seriesId)
          
          for stage in stagesInfo:
             
