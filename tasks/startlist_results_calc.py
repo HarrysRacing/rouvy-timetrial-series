@@ -32,7 +32,9 @@ try:
      
      print('get stages info... ',datetime.now())
      #get list of stages for current Series  - SELECT Name, RouteName, date(StartDate), date(EndDate), Country, Distance, Ascent, Id, RouteId 
-     stagesInfo = get_stages_info()
+     seriesId = activeSeries[0]
+     
+     stagesInfo = get_stages_info(seriesId)
          
      for stage in stagesInfo:
                 
